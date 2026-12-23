@@ -195,3 +195,19 @@ func (c *configMapClient) Apply(ctx context.Context, configMap *applycorev1.Conf
 	}
 	return c.client.CoreV1().ConfigMaps(c.namespace).Apply(ctx, configMap, opts)
 }
+
+// DeleteWithResult is required by client-go v0.38+ SecretInterface/ConfigMapInterface.
+func (s *secretClient) DeleteWithResult(ctx context.Context, name string, opts metav1.DeleteOptions) (metav1.APIResult, error) {
+	if err := s.init(); err != nil {
+		return nil, err
+	}
+	return s.client.CoreV1().Secrets(s.namespace).DeleteWithResult(ctx, name, opts)
+}
+
+// DeleteWithResult is required by client-go v0.38+ SecretInterface/ConfigMapInterface.
+func (c *configMapClient) DeleteWithResult(ctx context.Context, name string, opts metav1.DeleteOptions) (metav1.APIResult, error) {
+	if err := c.init(); err != nil {
+		return nil, err
+	}
+	return c.client.CoreV1().ConfigMaps(c.namespace).DeleteWithResult(ctx, name, opts)
+}
